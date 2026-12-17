@@ -1,28 +1,18 @@
+python-ci:
+  runs-on: ubuntu-latest
 
-name: Python CI
+  steps:
+    - uses: actions/checkout@v4
 
-on: [push, pull_request]
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
+    - name: Install dependencies
+      run: pip install ruff pytest
 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+    - name: Lint
+      run: ruff check .
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Install dependencies
-        run: |
-          pip install ruff pytest
-
-      - name: Lint code
-        run: ruff check .
-
-      - name: Run tests
-        run: pytest
-
+    - name: Test
+      run: pytest
